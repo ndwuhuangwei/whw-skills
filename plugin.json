@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "whw-skills",
+  "displayName": "WHW Skills",
+  "version": "0.1.0",
+  "description": "Reusable Antigravity agent skills, starting with codex-delegator for cross-platform OpenAI Codex CLI execution, review, and 3-way discussion workflows.",
+  "author": {
+    "name": "ndwuhuangwei",
+    "url": "https://github.com/ndwuhuangwei"
+  },
+  "homepage": "https://github.com/ndwuhuangwei/whw-skills",
+  "repository": "https://github.com/ndwuhuangwei/whw-skills",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "skills",
+    "codex",
+    "delegation",
+    "workflow"
+  ],
+  "suggestedPrompts": [
+    "Delegate this multi-file implementation to Codex Execute in an isolated Git worktree and verify with tests",
+    "Run a 3-way Discussion salon with Codex to evaluate these architecture trade-offs",
+    "Run a read-only Codex Review audit on my recent changes against the approved spec"
+  ]
+}
