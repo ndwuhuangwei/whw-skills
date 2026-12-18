@@ -435,7 +435,7 @@ Antigravity after Codex finishes (combining multiple oracles for hybrid tasks):
 | :--- | :--- | :--- | :--- |
 | **Executable** | Deterministic pass/fail or numeric properties hold | Independently re-run the exact verification commands/scripts in `<workDir>` and inspect raw exit codes & metrics | Compilers, linters, unit/integration tests, numerical/simulation scripts, geometry/manifold/clearance validation scripts, schema/link checkers |
 | **Artifact / Diff** | Exact expected deliverables exist, match contracts, and contain no stubs or scope creep | Inspect actual files, `git diff`, manifests, or `--output-schema` JSON directly; check for TODOs, placeholders, or silent deletions | `git diff` review, generated file manifest & non-empty sizes, JSON schema validation, parameter/config table inspection |
-| **Visual / Perceptual** | Spatial, graphical, or layout correctness | Require Codex to export visual renders/snapshots, then inspect them directly (or delegate bulk visual QA to a subagent returning text findings per image-hygiene rules) | Orthographic/section renders of 3D models, plotted figures, rendered slide/PDF pages, UI screenshots, diagrams |
+| **Visual / Perceptual** | Spatial, graphical, physical-reference, or layout correctness | Render concrete output PNG snapshots before verification (plus rendered primary source paper figures/photos whenever reproducing or comparing against a reference); inspect them directly (or via a visual QA subagent per image-hygiene rules) **and** pass them via `codex exec -i <file.png>` during `Review` | Rendered reference paper figures vs. orthographic/section renders of 3D/CAD models, plotted figures, slide/PDF pages, UI screenshots, diagrams |
 | **Traceability** | Claims, syntheses, discussions, reviews, or numbers are grounded in primary evidence | Spot-check cited source anchors directly against raw files; independently recompute critical derived figures; verify contradictions were not hidden; when auditing Codex's `Review` or `Discussion` claims, verify each cited defect/assertion against actual artifacts, surrounding context, and approved specs to catch misreads, missed upstream guards, or invented requirements | File/line/page/section/quote anchors, data row verification, formula/unit spot-checks, checking raw sources for omitted items, fact-checking claims against upstream guards/specs |
 
 **Invalid Oracles (Forbidden)**:
@@ -453,3 +453,12 @@ Antigravity after Codex finishes (combining multiple oracles for hybrid tasks):
 - Using Codex's binary `APPROVE` verdict as an unbounded blocking release gate
   across repeated full-repo fuzzing rounds instead of enforcing objective
   oracles, real-distribution checks, and the 2-round review cap.
+- Auditing multi-ticket or glue-integrated work only per isolated ticket diff
+  (or via `git diff <base>..HEAD` when uncommitted edits exist) without running
+  a fresh read-only `Review` across `git diff <base> --`, untracked
+  deliverables, glue configs, registered/frozen specs or prompts, and launch
+  commands against verbatim user requirements.
+- Accepting paper/reference reproductions, 3D/spatial geometries, or figure
+  deliverables from scalar scores or text/code inspection alone without
+  rendering output PNGs (plus rendered source figures when a paper/reference
+  applies) and passing `-i` to `Review`.

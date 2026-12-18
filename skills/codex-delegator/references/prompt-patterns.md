@@ -48,7 +48,11 @@ around it silently. Report:
 
 *(For structured report/synthesis deliverables—optionally with
 `--output-schema`—add exact source-anchor traceability under `Boundaries &
-Constraints` rather than using a separate mode.)*
+Constraints` rather than using a separate mode. When a mandatory pre-launch
+`Review` gate applies—such as a `>30 min` experiment—explicitly instruct Codex
+under `Boundaries & Constraints` to prepare runnable artifacts, fast preflight
+checks, and the exact launch command, and **stop before launching the `>30 min`
+run** until the fresh read-only `Review` is adjudicated.)*
 
 ---
 
@@ -146,14 +150,15 @@ looks brittle or ill-posed, recommend simplifying or removing it.
 - Explicitly out of scope (Non-Goals): <intentional deferrals or simplifications>
 
 ## Deliverables & Evidence to Inspect
+- Full integrated diff / scope against pre-integration baseline (use `git diff <base> --` plus `git status --short` / untracked deliverables so uncommitted worktree or orchestrator glue edits are never missed; include registered/frozen specs or prompts and launch scripts/flags): `<paths_or_diff_cmd>`
 - `<artifact_or_directory_1>`
-- `<artifact_or_directory_2>`
+- Attached visual evidence (`-i`, mandatory for paper/reference reproductions, 3D/spatial geometry, and figures—attach rendered output PNGs, plus rendered primary source figures whenever reproducing or comparing against a reference): `<what each PNG shows>`
 - Claimed verification summary (verify independently): <brief summary or path>
 
 ## What to Check
-1. Omissions, scope shrinkage, or half-implemented requirements.
-2. Unsupported or weakly verified completion claims.
-3. Concrete product, design, physical, or logic flaws on real usage.
+1. Omissions, scope shrinkage, half-implemented requirements, or cross-ticket/glue interface disconnects.
+2. Unsupported or weakly verified completion claims (including visual/physical mismatch against attached reference figures).
+3. Concrete product, design, physical, or logic flaws on real usage (including spec/prompt/launch-config hazards).
 4. Maintainability defects, silent error swallowing, or broken invariants.
 
 ## Output Rules

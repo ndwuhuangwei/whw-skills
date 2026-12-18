@@ -8,9 +8,10 @@ description: >-
   Antigravity coding + Codex reviewing) for non-trivial coding, engineering
   builds, simulations, and structured multi-source deliverables. Use Discussion
   for 3-way salons on unsettled direction, trade-offs, or root-cause diagnosis,
-  and Review for bounded adversarial audits. Skip for trivial local edits,
-  workflows bound to Antigravity-exclusive tools/sidecars, or rapid interactive
-  steering better suited to Codex Desktop/TUI.
+  and Review for bounded adversarial audits. Skip only for genuinely trivial
+  local edits outside mandatory Review triggers, workflows bound to
+  Antigravity-exclusive tools/sidecars, or rapid interactive steering better
+  suited to Codex Desktop/TUI.
 ---
 
 # Codex Delegator (3-Mode Delegation Protocol)
@@ -70,10 +71,26 @@ verification oracle.
     reviews".
 - **Codex `Review` (Bounded Independent Audit)**:
   - Fresh `-s read-only` audit of Antigravity-authored or external work, or a
-    high-stakes final merge gate.
-  - Skip redundant fresh-session `Review` on routine Codex `Execute` runs where
-    same-thread `Self-Audit` + Antigravity's objective oracles and `git diff`
-    inspection already verify the result.
+    high-stakes final merge/launch gate.
+  - **Mandatory fresh-session `Review` triggers (never self-waive)**:
+    1. **Cross-ticket integration**: After combining `>=2` bounded `Execute`
+       tickets (or `Execute` + orchestrator glue edits), capture the pre-merge
+       baseline commit and audit the **full integrated branch diff**
+       (`git diff <base> --` plus staged/unstaged/untracked deliverables)
+       against verbatim approved requirements so cross-ticket interface gaps
+       cannot hide between narrow ticket scopes.
+    2. **Specs, prompts & `>30 min` launch gates**: Before registering or
+       freezing evaluation/benchmark specs or prompts, or launching any
+       `>30 min` experiment/run—including all orchestrator-written glue configs
+       and launch flags.
+    3. **Paper/reference reproduction & visual deliverables**: Must render
+       output PNGs first (plus rendered primary reference figures/photos
+       whenever reproducing or comparing against a paper/reference) and pass
+       them via `codex exec -i <file.png>` to `Review`.
+  - Skip fresh-session `Review` **only** on single-ticket, low-blast-radius
+    `Execute` runs outside the mandatory triggers above, where automated
+    objective oracles and full `git diff` inspection already prove end-to-end
+    closure with no unreviewed glue.
 - **Codex `Discussion` (3-Way Salon: User + Antigravity + Codex)**:
   - Unsettled direction, architecture/research trade-offs, or unclear root
     causes where two independent high-reasoning perspectives materially improve
@@ -83,7 +100,9 @@ verification oracle.
 - **Handle Directly in Antigravity**:
   - Small, unambiguous local edits (quick fixes, docs/index sync, tiny
     post-review tweaks) where CLI launch + verification costs more than doing
-    it directly.
+    it directly. *(Subordinate to mandatory `Review` triggers: never classify
+    evaluation/benchmark spec or prompt registration/freezing, cross-module
+    glue, or `>30 min` experiment launch configs as exempt "small edits".)*
   - Workflows bound to Antigravity-exclusive MCP servers, browser subagent,
     plugins, or sidecars.
 - **Recommend Interactive Codex (Desktop/TUI)**:
@@ -117,7 +136,10 @@ Resolve all 4 axes before launching `codex exec`:
      Constraints**, and **Acceptance / Verification Criteria**. Leave
      implementation details to Codex. Only mention open trade-offs when a
      genuine unresolved choice exists—never invent edge-case questions for
-     clear tasks.
+     clear tasks. When a mandatory pre-launch `Review` gate applies (e.g., a
+     `>30 min` run), bound `Execute` to prepare runnable artifacts, fast
+     preflight/smoke checks, and the exact launch command, **stopping before
+     launching the `>30 min` run** until the fresh read-only `Review` passes.
    - **`Discussion`**:
      - *Anti-Anchoring*: Form Antigravity's own thesis first, but send Codex
        Round 1 only the raw question, raw evidence, and hard constraints—do not
@@ -127,12 +149,21 @@ Resolve all 4 axes before launching `codex exec`:
        sharpest disagreements, and key verbatim quotes alongside the raw path
        to `<runDir>/last_message_round_N.md`.
    - **`Review`**: Pass verbatim approved requirements (or exact spec paths),
-     current scope/Non-Goals, and deliverable paths.
+     current scope/Non-Goals, and the **full integrated diff** (`git diff <base> --`
+     plus staged/unstaged/untracked deliverables and glue/launch configs—never
+     isolated ticket slices or `..HEAD` alone when uncommitted edits exist).
+     For visual/spatial/chart deliverables or paper/reference reproductions,
+     render output PNGs first (plus rendered source reference figures whenever a
+     paper/reference applies) and attach them via `-i <file.png>`.
 4. **Verification Oracle(s)** *(checklists in
    [isolation-and-oracles.md](./references/isolation-and-oracles.md))*:
    - Commit to at least one objective oracle before launch (`Executable`,
      `Artifact / Diff`, `Visual / Perceptual`, `Traceability`). A model summary
-     is never a valid oracle.
+     is never a valid oracle. For paper/reference reproductions and spatial or
+     graphical deliverables, `Visual / Perceptual` (rendered output PNGs—plus
+     rendered source reference figures when reproducing/comparing against a
+     reference—passed via `-i` in `Review`) is **mandatory**, never replaced by
+     text/code or scalar metrics alone.
    - Same-thread `Self-Audit` (`resume`) is **optional**: use only when
      objective automated oracles cannot fully cover design/product quality or
      initial diff inspection looks incomplete (skip when automated oracles and
@@ -184,6 +215,13 @@ Always extract `thread_id` into `<runDir>/meta.json` and read
   3. **Fix routing**: Tiny local fix -> Antigravity directly; structural or
      incomplete gap -> concrete defect delta via `resume` (max 3 fix rounds per
      milestone before re-framing or escalating to the user).
+  4. **Mandatory `Review` gate**: Whenever any mandatory `Review` trigger under
+     `## Routing` applies (`>=2` tickets or `Execute` + orchestrator glue,
+     registering/freezing evaluation specs or prompts, paper/reference
+     reproduction & visual deliverables, or before launching a `>30 min` run),
+     run 1 fresh `-s read-only` `Review` on the full integrated branch state
+     (`git diff <base> --` + untracked deliverables, attaching rendered PNGs via
+     `-i` per trigger 3) before declaring readiness or launching the gated run.
 
 - **`Review` (Strict Bounds & Adjudication)**:
   - **No-Veto & 2-Round Cap**: Codex is an independent auditor, never a
